@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   IconHome, IconUsers, IconPassport, IconCheck, IconShield, IconStar,
   IconPhone, IconSun, IconEuro, IconDoc, IconClock, IconChat, IconArrow, IconMap,
+  IconGlobe, IconBuilding, IconArea, IconCalendar, IconLayers,
 } from './components/Icons'
 
 function useReveal() {
@@ -104,6 +105,21 @@ const experts = [
   { initials: 'АП', name: 'Анна Петрова', role: 'Сопровождение семей', exp: '150+ воссоединений' },
 ]
 
+// Объекты подтягиваются из панели управления: добавить / снять с публикации / пометить проданным
+const realty = [
+  { title: 'Апартаменты у моря', city: 'Бургас', price: '€72 000', area: '68 м²', rooms: '2 комнаты', status: 'active', tone: 'a' },
+  { title: 'Дом с участком', city: 'Варна', price: '€139 000', area: '140 м²', rooms: '4 комнаты', status: 'active', tone: 'b' },
+  { title: 'Студия в центре', city: 'София', price: '€58 000', area: '42 м²', rooms: '1 комната', status: 'sold', tone: 'c' },
+  { title: 'Вилла с бассейном', city: 'Несебр', price: '€245 000', area: '210 м²', rooms: '5 комнат', status: 'active', tone: 'd' },
+]
+
+// Новости и статьи — добавляются и редактируются самостоятельно через панель управления
+const news = [
+  { date: '12 июля 2025', tag: 'Законы', title: 'Изменения в правилах продления ВНЖ с сентября', excerpt: 'Разбираем, что меняется в пакете документов и как подготовиться заранее.' },
+  { date: '28 июня 2025', tag: 'Practice', title: 'Как оформить ВНЖ, если недвижимость оформлена на двоих', excerpt: 'Частый случай в нашей практике — объясняем порядок действий для супругов.' },
+  { date: '15 июня 2025', tag: 'Жизнь в ЕС', title: 'Медицинская страховка в Болгарии: что нужно резиденту', excerpt: 'Какие полисы принимают миграционные службы и сколько это стоит в год.' },
+]
+
 const reviews = [
   { text: 'Оформили ВНЖ на всю семью за 2 месяца. Вели за руку на каждом шаге — ни одного лишнего визита.', name: 'Ольга и Сергей', place: 'Бургас' },
   { text: 'Была куча сомнений по основанию. Подобрали оптимальный путь, сэкономили и время, и деньги.', name: 'Игорь Т.', place: 'София' },
@@ -127,12 +143,18 @@ export default function App() {
           <a className="brand" href="#top"><span className="brand__logo">G</span> GO!<span className="brand__accent">BG</span></a>
           <nav className="nav__links">
             <a href="#directions">Направления</a>
-            <a href="#why">Почему Болгария</a>
+            <a href="#realty">Недвижимость</a>
             <a href="#steps">Как мы работаем</a>
+            <a href="#news">Новости</a>
             <a href="#experts">Команда</a>
           </nav>
           <div className="nav__right">
-            <div className="lang"><b>RU</b><span>EN</span><span>UK</span></div>
+            <div className="lang" title="Мультиязычность заложена в архитектуру: второй язык подключается без переделки сайта">
+              <IconGlobe width={16} height={16} />
+              <b>RU</b>
+              <span className="lang__soon">EN</span>
+              <span className="lang__soon">UK</span>
+            </div>
             <a className="nav__phone" href="tel:+359000000000"><IconPhone width={18} height={18} /> +359 00 000 000</a>
             <a className="btn btn--accent btn--sm" href="#lead">Консультация</a>
           </div>
@@ -219,8 +241,64 @@ export default function App() {
         </div>
       </section>
 
+      {/* REALTY */}
+      <section className="section" id="realty">
+        <div className="container">
+          <div className="head" data-reveal>
+            <span className="eyebrow">Недвижимость</span>
+            <h2>Объекты, которые дают основание для ВНЖ</h2>
+            <p>Подбираем недвижимость в Болгарии — и сразу оформляем на её основе статус резидента.</p>
+          </div>
+
+          <div className="filters" data-reveal>
+            <button className="filter filter--on">Все объекты</button>
+            <button className="filter">Квартиры</button>
+            <button className="filter">Дома</button>
+            <button className="filter">У моря</button>
+            <span className="filters__hint"><IconLayers width={15} height={15} /> Фильтры настраиваются под ваш каталог</span>
+          </div>
+
+          <div className="cards-4">
+            {realty.map((r, i) => (
+              <article
+                className={`rt ${r.status === 'sold' ? 'rt--sold' : ''}`}
+                key={r.title}
+                data-reveal
+                style={{ transitionDelay: `${i * 70}ms` }}
+              >
+                <div className={`rt__img rt__img--${r.tone}`}>
+                  <IconBuilding width={40} height={40} />
+                  {r.status === 'sold'
+                    ? <span className="rt__badge rt__badge--sold">Продано</span>
+                    : <span className="rt__badge">В продаже</span>}
+                </div>
+                <div className="rt__body">
+                  <span className="rt__city"><IconMap width={14} height={14} /> {r.city}</span>
+                  <h3>{r.title}</h3>
+                  <div className="rt__meta">
+                    <span><IconArea width={15} height={15} /> {r.area}</span>
+                    <span><IconHome width={15} height={15} /> {r.rooms}</span>
+                  </div>
+                  <div className="rt__foot">
+                    <b>{r.price}</b>
+                    {r.status === 'sold'
+                      ? <span className="rt__done">Снят с публикации</span>
+                      : <a className="rt__link" href="#lead">Подробнее <IconArrow width={15} height={15} /></a>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="admin-note" data-reveal>
+            <IconShield width={16} height={16} />
+            Объекты добавляются, редактируются и снимаются с публикации из панели управления — без участия разработчика.
+          </p>
+        </div>
+      </section>
+
       {/* STEPS */}
-      <section className="section" id="steps">
+      <section className="section section--muted" id="steps">
         <div className="container">
           <div className="head" data-reveal>
             <span className="eyebrow">Как мы работаем</span>
@@ -240,7 +318,7 @@ export default function App() {
       </section>
 
       {/* EXPERTS */}
-      <section className="section section--muted" id="experts">
+      <section className="section" id="experts">
         <div className="container">
           <div className="head" data-reveal>
             <span className="eyebrow">Команда</span>
@@ -258,6 +336,36 @@ export default function App() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* NEWS */}
+      <section className="section section--muted" id="news">
+        <div className="container">
+          <div className="head" data-reveal>
+            <span className="eyebrow">Новости и статьи</span>
+            <h2>Актуальное о ВНЖ и жизни в Болгарии</h2>
+            <p>Следим за изменениями в законах и делимся практикой — чтобы вы были в курсе.</p>
+          </div>
+
+          <div className="cards-3">
+            {news.map((n, i) => (
+              <article className="ncard" key={n.title} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
+                <div className="ncard__top">
+                  <span className="ncard__tag">{n.tag}</span>
+                  <span className="ncard__date"><IconCalendar width={14} height={14} /> {n.date}</span>
+                </div>
+                <h3>{n.title}</h3>
+                <p>{n.excerpt}</p>
+                <a className="ncard__link" href="#news">Читать <IconArrow width={15} height={15} /></a>
+              </article>
+            ))}
+          </div>
+
+          <p className="admin-note" data-reveal>
+            <IconDoc width={16} height={16} />
+            Новости и статьи вы публикуете самостоятельно через панель управления: текст, изображения, дата публикации.
+          </p>
         </div>
       </section>
 
@@ -311,7 +419,8 @@ export default function App() {
           <nav className="footer__col">
             <h4>Компания</h4>
             <a href="#experts">Команда</a>
-            <a href="#reviews">Отзывы</a>
+            <a href="#realty">Недвижимость</a>
+            <a href="#news">Новости и статьи</a>
             <a href="#steps">Как мы работаем</a>
           </nav>
           <div className="footer__col">
@@ -320,6 +429,12 @@ export default function App() {
             <a href="#lead">Заказать консультацию</a>
             <div className="lang lang--footer"><b>RU</b><span>EN</span><span>UK</span></div>
           </div>
+        </div>
+        <div className="container footer__legal">
+          <a href="#legal">Политика cookie</a>
+          <a href="#legal">Условия использования</a>
+          <a href="#legal">Политика конфиденциальности</a>
+          <a href="#lead">Контакты</a>
         </div>
         <div className="container footer__bottom">
           <span>© 2025 GO!BG · ВНЖ в Болгарии под ключ</span>

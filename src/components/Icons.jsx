@@ -52,3 +52,18 @@ export const IconArrow = (p) => (
 export const IconMap = (p) => (
   <svg {...base} {...p}><path d="M12 21c4-4.5 6-8 6-11a6 6 0 1 0-12 0c0 3 2 6.5 6 11Z" /><circle cx="12" cy="10" r="2.2" /></svg>
 )
+export const IconGlobe = (p) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 2.5 15 0 18-2.5-3-2.5-15.4 0-18Z" /></svg>
+)
+export const IconBuilding = (p) => (
+  <svg {...base} {...p}><path d="M4 21V7l7-4 7 4v14" /><path d="M2 21h20" /><path d="M8.5 10h2M13.5 10h2M8.5 14h2M13.5 14h2" /><path d="M10 21v-3.5h4V21" /></svg>
+)
+export const IconArea = (p) => (
+  <svg {...base} {...p}><rect x="4" y="4" width="16" height="16" rx="1.5" /><path d="M8 4v4H4M16 20v-4h4" /></svg>
+)
+export const IconCalendar = (p) => (
+  <svg {...base} {...p}><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+)
+export const IconLayers = (p) => (
+  <svg {...base} {...p}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3.5 12.5 8.5 4.7 8.5-4.7" /></svg>
+)
